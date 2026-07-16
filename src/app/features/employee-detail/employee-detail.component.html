@@ -1,0 +1,19 @@
+<main class="min-h-dvh bg-[#f7f9fd]">
+  <app-header />
+  @if (employee(); as item) {
+    <section class="mx-auto max-w-4xl px-5 py-12 sm:px-10 lg:py-20">
+      <a class="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 no-underline hover:text-blue-900" routerLink="/dashboard">← Kembali ke employee list</a>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-slate-900/[.035]">
+        <div class="border-b border-slate-200 px-6 py-6 sm:px-8"><p class="text-xs font-extrabold tracking-[.13em] text-[#3565d6]">EMPLOYEE DETAIL</p><h1 class="mt-2 text-3xl font-bold tracking-[-.045em] text-[#16213f]">{{ item.firstName }} {{ item.lastName }}</h1><p class="mt-1 text-sm text-slate-500">{{ item.username }}</p></div>
+        <dl class="grid divide-y divide-slate-100 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <div class="p-6 sm:p-8"><dt class="text-xs font-bold tracking-wide text-slate-400 uppercase">Email</dt><dd class="mt-2 text-sm text-slate-700">{{ item.email }}</dd></div>
+          <div class="p-6 sm:p-8"><dt class="text-xs font-bold tracking-wide text-slate-400 uppercase">Birth date</dt><dd class="mt-2 text-sm text-slate-700">{{ item.birthDate | date:'dd MMMM yyyy' }}</dd></div>
+          <div class="border-t border-slate-100 p-6 sm:border-t-0 sm:p-8"><dt class="text-xs font-bold tracking-wide text-slate-400 uppercase">Basic salary</dt><dd class="mt-2 text-sm text-slate-700">{{ item.basicSalary | currency:'IDR':'symbol':'1.0-0':'id-ID' }}</dd></div>
+          <div class="border-t border-slate-100 p-6 sm:border-t-0 sm:p-8"><dt class="text-xs font-bold tracking-wide text-slate-400 uppercase">Status</dt><dd class="mt-2 text-sm text-slate-700">{{ item.status }}</dd></div>
+          <div class="border-t border-slate-100 p-6 sm:p-8"><dt class="text-xs font-bold tracking-wide text-slate-400 uppercase">Group</dt><dd class="mt-2 text-sm text-slate-700">{{ item.group }}</dd></div>
+          <div class="border-t border-slate-100 p-6 sm:p-8"><dt class="text-xs font-bold tracking-wide text-slate-400 uppercase">Description date</dt><dd class="mt-2 text-sm text-slate-700">{{ item.description | date:'dd MMMM yyyy' }}</dd></div>
+        </dl>
+      </div>
+    </section>
+  }
+</main>

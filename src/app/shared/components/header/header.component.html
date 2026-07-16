@@ -1,0 +1,18 @@
+<header class="flex sticky top-0 h-18 items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-10 lg:px-20">
+    <a class="flex items-center gap-2.5 font-bold text-[#1b2c5a] no-underline" routerLink="/dashboard">
+        <span class="grid size-8 place-items-center rounded-lg bg-[#2454c6] font-extrabold text-white">B</span>
+        Backoffice
+    </a>
+
+    <div class="flex items-center gap-2.5">
+        <div class="grid size-10 place-items-center rounded-full bg-blue-100 font-extrabold text-[#2454c6]">{{
+            auth.currentUser()?.name?.charAt(0) }}</div>
+        <div class="hidden sm:block">
+            <strong class="block text-sm">{{ auth.currentUser()?.name }}</strong>
+            <small class="block text-xs text-slate-500">{{ auth.currentUser()?.role }}</small>
+        </div>
+        <app-button class="ml-1 sm:ml-3" variant="secondary" size="icon" (click)="logout()">
+            <svg lucideLogOut class="size-4.5" aria-hidden="true"></svg>
+        </app-button>
+    </div>
+</header>

@@ -1,0 +1,10 @@
+<main class="min-h-dvh bg-[#f7f9fd]">
+  <app-header />
+  <section class="mx-auto py-10 px-5 sm:px-10 lg:px-20">
+    <p class="mb-3 text-xs font-extrabold text-[#3565d6]">DASHBOARD</p>
+    <h1 class="text-xl font-bold text-[#16213f] sm:text-3xl">Selamat datang, {{ auth.currentUser()?.name }}.</h1>
+    <p class="text-base text-slate-500 sm:text-lg">Kelola data employee, informasi kerja, dan status keanggotaan tim Anda dari satu tempat.</p>
+    <div class="my-6"></div>
+    <app-employee-table />
+  </section>
+</main>

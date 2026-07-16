@@ -1,0 +1,40 @@
+<main class=" bg-[#fbfcff] h-svh flex items-center justify-center">
+  <section class="grid place-items-center p-6 sm:p-8">
+    <form class="grid w-full max-w-sm gap-5" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div>
+        <p class="mb-3 text-xs font-extrabold tracking-[.13em] text-[#5b7ee7]">BACKOFFICE PORTAL</p>
+        <h2 class="text-3xl font-bold tracking-[-.045em] text-[#17203a]">Masuk ke akun Anda</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-500">Gunakan kredensial yang terdaftar untuk melanjutkan.</p>
+      </div>
+
+      @if (errorMessage()) { <p class="rounded-xl bg-rose-50 px-3.5 py-3 text-sm text-rose-700" role="alert">{{
+        errorMessage() }}</p> }
+
+      <app-input
+        formControlName="email"
+        label="Alamat email"
+        type="email"
+        placeholder="nama@perusahaan.com"
+        autocomplete="email"
+        [error]="form.controls.email.touched && form.controls.email.invalid ? 'Email wajib diisi dan harus valid.' : ''"
+      />
+      <app-input
+        formControlName="password"
+        label="Kata sandi"
+        type="password"
+        placeholder="Masukkan kata sandi"
+        autocomplete="current-password"
+        [error]="form.controls.password.touched && form.controls.password.invalid ? 'Kata sandi wajib diisi.' : ''"
+      />
+
+      <div class="mt-1">
+        <app-button type="submit" [disabled]="isSubmitting()" [fullWidth]="true">
+          {{ isSubmitting() ? 'Memproses...' : 'Masuk' }}
+          <span aria-hidden="true">→</span>
+        </app-button>
+      </div>
+      <p class="text-center text-xs text-slate-400">Demo: <strong class="text-slate-500">admin@backoffice.test</strong>
+        / <strong class="text-slate-500">Admin123</strong></p>
+    </form>
+  </section>
+</main>
